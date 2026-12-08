@@ -1,0 +1,47 @@
+# Build output
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+out/
+publish/
+
+# NuGet
+/packages/
+*.nupkg
+*.snupkg
+project.lock.json
+
+# IDE: VS Code
+.vscode/
+
+# IDE: Rider / JetBrains
+.idea/
+riderModule.iml
+/_ReSharper.Caches/
+*.DotSettings.user
+
+# IDE: Visual Studio
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# Test and coverage
+TestResults/
+coverage/
+*.trx
+
+# Local databases and logs
+*.db
+*.sqlite
+*.log
+
+# Secrets: local config with the real connection string and password
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TodoApp.Data/TodoApp.Data.csproj" />
+  <Project Path="TodoApp.Domain/TodoApp.Domain.csproj" />
+  <Project Path="TodoApp.Presentation/TodoApp.Presentation.csproj" />
+</Solution>
