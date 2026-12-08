@@ -54,7 +54,8 @@ namespace TodoApp.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TodoListId");
+                    b.HasIndex("TodoListId", "Title")
+                        .IsUnique();
 
                     b.ToTable("TodoItems");
                 });
