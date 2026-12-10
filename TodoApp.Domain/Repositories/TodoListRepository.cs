@@ -5,7 +5,7 @@ using TodoApp.Domain.Interfaces.Repositories;
 
 namespace TodoApp.Domain.Repositories;
 
-public sealed class TodoListRepository(TodoAppDbContext dbContext) : BaseRepository<TodoList>(dbContext), ITodoListRepository
+internal sealed class TodoListRepository(TodoAppDbContext dbContext) : BaseRepository<TodoList>(dbContext), ITodoListRepository
 {
     public bool NameExists(string name) => DbContext.TodoLists.Any(l => l.Name == name);
 

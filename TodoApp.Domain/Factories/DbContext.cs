@@ -1,12 +1,15 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using TodoApp.Data;
+using TodoApp.Domain.Interfaces.Services;
+using TodoApp.Domain.Repositories;
+using TodoApp.Domain.Services;
 
 namespace TodoApp.Domain.Factories;
 
-public class DbContext
+public static class DbContext
 {
-    public static DbContextOptions<TodoAppDbContext> CreateDbContextOptions()
+    private static DbContextOptions<TodoAppDbContext> CreateDbContextOptions()
     {
         var configuration = new ConfigurationBuilder()
             .SetBasePath(Path.Combine(Directory.GetCurrentDirectory(), "..", "TodoApp.Presentation"))
@@ -15,5 +18,18 @@ public class DbContext
         
         var connectionString = configuration.GetConnectionString("Database");
         return new DbContextOptionsBuilder<TodoAppDbContext>().UseNpgsql(connectionString).Options;
+    }
+
+    private static TodoAppDbContext CreateDbContext()
+    {
+        var options = CreateDbContextOptions();
+        return new TodoAppDbContext(options);
+    }
+
+    public static ITodoListService CreateTodoListService()
+    {
+        var dbContext = CreateDbContext();
+        var todoListService = new TodoListService(new TodoListRepository(dbContext));
+        return todoListService;
     }
 }

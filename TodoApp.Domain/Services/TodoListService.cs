@@ -6,7 +6,7 @@ using TodoApp.Domain.Interfaces.Services;
 
 namespace TodoApp.Domain.Services;
 
-public sealed class TodoListService(ITodoListRepository todoListRepository) : ITodoListService
+internal sealed class TodoListService(ITodoListRepository todoListRepository) : ITodoListService
 {
     public ResponseResultType CreateList(string name)
     {

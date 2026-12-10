@@ -6,7 +6,7 @@ using TodoApp.Domain.Interfaces.Repositories;
 
 namespace TodoApp.Domain.Repositories;
 
-public abstract class BaseRepository<T> : IBaseRepository<T> where T : BaseEntity
+internal abstract class BaseRepository<T> : IBaseRepository<T> where T : BaseEntity
 {
     protected readonly TodoAppDbContext DbContext;
     private readonly DbSet<T> _dbSet;

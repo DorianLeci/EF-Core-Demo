@@ -3,7 +3,7 @@ using TodoApp.Domain.Enums;
 
 namespace TodoApp.Domain.Interfaces.Repositories;
 
-public interface IBaseRepository<T> where T : BaseEntity
+internal interface IBaseRepository<T> where T : BaseEntity
 {
     T? GetById(Guid id);
     IEnumerable<T> GetAll();
