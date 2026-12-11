@@ -1,4 +1,3 @@
-using TodoApp.Data;
 using TodoApp.Data.Entities;
 using TodoApp.Domain.Enums;
 using TodoApp.Domain.Interfaces.Repositories;

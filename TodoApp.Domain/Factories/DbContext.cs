@@ -12,7 +12,7 @@ public static class DbContext
     private static DbContextOptions<TodoAppDbContext> CreateDbContextOptions()
     {
         var configuration = new ConfigurationBuilder()
-            .SetBasePath(Path.Combine(Directory.GetCurrentDirectory(), "..", "TodoApp.Presentation"))
+            .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: false)
             .Build();
         
