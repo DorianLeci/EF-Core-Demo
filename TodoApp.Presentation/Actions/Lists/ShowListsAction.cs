@@ -2,7 +2,7 @@ using TodoApp.Domain.Interfaces.Services;
 using TodoApp.Presentation.Helpers;
 using TodoApp.Presentation.Interfaces;
 
-namespace TodoApp.Presentation.Actions.TodoList;
+namespace TodoApp.Presentation.Actions.Lists;
 
 public class ShowListsAction : IMenuAction
 {
@@ -13,25 +13,33 @@ public class ShowListsAction : IMenuAction
         _todoListService = todoListService;
     }
 
-    public string Description=>"Show todo lists";
-    
+    public string Description => "Show todo lists";
+
     public bool Execute()
     {
         var lists = _todoListService.GetActiveLists().ToList();
-        
-        if(lists.Count == 0)
+
+        if (lists.Count == 0)
             Writer.Info("No active todo lists");
 
         foreach (var list in lists)
         {
-            Writer.Info($"\n{list.Name}");     
-            var listWithItems=_todoListService.GetListWithItems(list.Id);
+            var listWithItems = _todoListService.GetListWithItems(list.Id);
 
-            if (listWithItems is null || listWithItems.Items.Count == 0)
+            if (listWithItems is null)
+                continue;
+
+            var doneCount = listWithItems.Items.Count(i => i.IsComplete);
+            var notDoneCount = listWithItems.Items.Count - doneCount;
+
+            Writer.Info($"\n{listWithItems.Name} (done: {doneCount}, not done: {notDoneCount})");
+
+            if (listWithItems.Items.Count == 0)
             {
                 Writer.Info("Todo list has no items");
                 continue;
             }
+
             foreach (var item in listWithItems.Items)
             {
                 var status = item.IsComplete ? "[x]" : "[ ]";

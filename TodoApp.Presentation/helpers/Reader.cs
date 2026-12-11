@@ -10,23 +10,17 @@ public static class Reader
 
     public static int? ReadInt(string prompt)
     {
-        var input = Console.ReadLine();
+        var input = ReadInput(prompt);
 
         return int.TryParse(input, out var result) ? result : null;
-    }
-    
-    public static string ReadMenuChoice(string prompt = "Select an option: ")
-    {
-        System.Console.Write(prompt);
-        return System.Console.ReadLine() ?? "";
     }
 
     public static bool Confirm(string prompt)
     {
-        var input=ReadInput($"{prompt} y/n");
+        var input = ReadInput($"{prompt} (y/n): ");
         return input.Equals("y", StringComparison.OrdinalIgnoreCase);
     }
-    
+
     public static void PressAnyKey()
     {
         Console.WriteLine("\nPress any key to continue...");

@@ -1,3 +1,14 @@
-﻿// See https://aka.ms/new-console-template for more information
+using TodoApp.Domain.Factories;
+using TodoApp.Presentation.Factories;
 
-Console.WriteLine("Hello, World!!");
+namespace TodoApp.Presentation;
+
+public static class Program
+{
+    public static void Main()
+    {
+        var todoListService = DbContext.CreateTodoListService();
+        MenuFactory.Initialize(todoListService);
+        MenuFactory.CreateMainMenu().Run();
+    }
+}

@@ -4,7 +4,7 @@ using TodoApp.Domain.Interfaces.Services;
 using TodoApp.Presentation.Helpers;
 using TodoApp.Presentation.Interfaces;
 
-namespace TodoApp.Presentation.Actions.TodoList;
+namespace TodoApp.Presentation.Actions.Lists;
 
 public class CreateListAction : IMenuAction
 {
@@ -16,11 +16,11 @@ public class CreateListAction : IMenuAction
     }
 
     public string Description => "Create list";
-    
+
     public bool Execute()
     {
         var name = ReadName();
-        if(name is null)
+        if (name is null)
             Writer.Info("Cancelled");
         else
         {
@@ -35,7 +35,7 @@ public class CreateListAction : IMenuAction
                     Writer.Error("A list with that name already exists.");
                     break;
                 default:
-                    Writer.Error("Something went wrong.");
+                    Writer.Error("Error occurred while creating list");
                     break;
             }
         }
@@ -49,7 +49,7 @@ public class CreateListAction : IMenuAction
         while (true)
         {
             var name = Reader.ReadInput("List name: ");
-            if(!Validator.IsNotEmpty(name))
+            if (!Validator.IsNotEmpty(name))
                 Writer.Error("Name cannot be empty");
             else if (!Validator.IsWithinLength(name, EntityConstraints.TodoListNameMaxLength))
                 Writer.Error($"Name can have at most {EntityConstraints.TodoListNameMaxLength} characters");
@@ -60,6 +60,6 @@ public class CreateListAction : IMenuAction
                 return null;
         }
     }
-    
-    
+
+
 }

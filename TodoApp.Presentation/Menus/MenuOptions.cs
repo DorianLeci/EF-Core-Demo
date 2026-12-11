@@ -8,9 +8,9 @@ public class MenuOptions
 
     public MenuOptions AddOption(string key, IMenuAction action)
     {
-        _options.Add(key,action);
+        _options.Add(key, action);
         return this;
     }
-    
-    public Dictionary<string,IMenuAction> Build()=>_options;
+
+    public Dictionary<string, IMenuAction> Build() => _options;
 }

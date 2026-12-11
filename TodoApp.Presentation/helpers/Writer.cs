@@ -2,7 +2,12 @@ namespace TodoApp.Presentation.Helpers;
 
 public static class Writer
 {
-    public static void Info(string message) => Console.WriteLine(message);
+    public static void Info(string message)
+    {
+        Console.ForegroundColor = ConsoleColor.Cyan;
+        Console.WriteLine(message);
+        Console.ResetColor();
+    }
 
     public static void Success(string message)
     {

@@ -11,7 +11,7 @@ public static class Validator
     public static bool IsWithinLength(string input, int maxLength) => input.Length <= maxLength;
 
     public static bool IsInRange(int value, int min, int max) => value >= min && value <= max;
-    
+
     public static bool TryParseDate(string input, out DateTime date) =>
         DateTime.TryParseExact(input, DateFormat, CultureInfo.InvariantCulture,
             DateTimeStyles.AssumeLocal | DateTimeStyles.AdjustToUniversal, out date);

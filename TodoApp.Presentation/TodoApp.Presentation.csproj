@@ -15,4 +15,8 @@
       <Folder Include="helpers\" />
     </ItemGroup>
 
+    <ItemGroup>
+      <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
 </Project>
