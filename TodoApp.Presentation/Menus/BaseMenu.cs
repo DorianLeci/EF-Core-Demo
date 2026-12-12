@@ -29,8 +29,6 @@ public abstract class BaseMenu
                 continue;
             }
 
-            Console.Clear();
-
             if (selectedAction.Execute())
                 return;
         }
