@@ -1,4 +1,5 @@
 using TodoApp.Domain.Interfaces.Services;
+using TodoApp.Domain.Validation;
 using TodoApp.Presentation.Helpers;
 using TodoApp.Presentation.Interfaces;
 
@@ -18,13 +19,25 @@ public class DeleteListAction : IMenuAction
     public bool Execute()
     {
         var lists = _todoListService.GetActiveLists().ToList();
-        var chosenList = ListSelector.Select(lists);
-
-        if (chosenList is null)
+        if (lists.Count == 0)
         {
+            Writer.Info("No active lists");
             Reader.PressAnyKey();
             return false;
         }
+
+        for (var i = 0; i < lists.Count; i++)
+            Writer.Info($"{i + 1} - {lists[i].Name}");
+
+        var number = Reader.ReadInt("List number: ");
+        if (number is null || !Validator.IsInRange(number.Value, 1, lists.Count))
+        {
+            Writer.Error("Invalid list number");
+            Reader.PressAnyKey();
+            return false;
+        }
+
+        var chosenList = lists[number.Value - 1];
 
         if (!Reader.Confirm($"Delete list '{chosenList.Name}'?"))
         {

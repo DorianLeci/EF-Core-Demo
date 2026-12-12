@@ -1,4 +1,5 @@
 using TodoApp.Domain.Interfaces.Services;
+using TodoApp.Domain.Validation;
 using TodoApp.Presentation.Helpers;
 using TodoApp.Presentation.Interfaces;
 
@@ -20,13 +21,25 @@ public class CompleteItemAction : IMenuAction
     public bool Execute()
     {
         var items = _todoListService.GetListWithItems(_listId)?.Items.Where(i => !i.IsComplete).ToList();
-        var chosenItem = ItemSelector.Select(items);
-
-        if (chosenItem is null)
+        if (items is null || items.Count == 0)
         {
+            Writer.Info("No incomplete items");
             Reader.PressAnyKey();
             return false;
         }
+
+        for (var i = 0; i < items.Count; i++)
+            Writer.Info($"{i + 1} - {items[i].Title}");
+
+        var number = Reader.ReadInt("Item number: ");
+        if (number is null || !Validator.IsInRange(number.Value, 1, items.Count))
+        {
+            Writer.Error("Invalid item number");
+            Reader.PressAnyKey();
+            return false;
+        }
+
+        var chosenItem = items[number.Value - 1];
 
         var responseResult = _todoListService.CompleteItem(_listId, chosenItem.Id);
 
