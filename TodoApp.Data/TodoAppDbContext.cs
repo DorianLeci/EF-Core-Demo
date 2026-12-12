@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TodoApp.Data.Constants;
 using TodoApp.Data.Entities;
+using TodoApp.Data.Seed;
 
 namespace TodoApp.Data;
 
@@ -29,5 +30,7 @@ public class TodoAppDbContext(DbContextOptions<TodoAppDbContext> options) : DbCo
 
     modelBuilder.Entity<TodoItem>().Property(i => i.Description).IsRequired(false).HasMaxLength(EntityConstraints.TodoItemDescriptionMaxLength);
         modelBuilder.Entity<TodoItem>().HasOne(i => i.TodoList).WithMany(l => l.Items).HasForeignKey(i => i.TodoListId).OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Seed();
     }
 }

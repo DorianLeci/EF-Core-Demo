@@ -5,7 +5,7 @@ namespace TodoApp.Domain.Interfaces.Repositories;
 
 internal interface IBaseRepository<T> where T : BaseEntity
 {
-    T? GetById(Guid id);
+    T? GetById(int id);
     IEnumerable<T> GetAll();
     ResponseResultType Add(T entity);
     ResponseResultType Update(T entity);

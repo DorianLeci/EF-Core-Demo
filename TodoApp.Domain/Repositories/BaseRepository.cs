@@ -17,7 +17,7 @@ internal abstract class BaseRepository<T> : IBaseRepository<T> where T : BaseEnt
         _dbSet = DbContext.Set<T>();
     }
     
-    public T? GetById(Guid id) => _dbSet.Find(id);
+    public T? GetById(int id) => _dbSet.Find(id);
 
     public IEnumerable<T> GetAll() => _dbSet.ToList();
 

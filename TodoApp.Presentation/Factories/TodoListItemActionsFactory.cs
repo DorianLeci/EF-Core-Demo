@@ -8,7 +8,7 @@ namespace TodoApp.Presentation.Factories;
 
 public static class TodoListItemActionsFactory
 {
-    public static Dictionary<string, IMenuAction> Create(ITodoListService todoListService, Guid listId)
+    public static Dictionary<string, IMenuAction> Create(ITodoListService todoListService, int listId)
     {
         return new MenuOptions()
             .AddOption("1", new AddItemAction(todoListService, listId))

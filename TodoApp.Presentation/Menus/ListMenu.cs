@@ -7,9 +7,9 @@ namespace TodoApp.Presentation.Menus;
 public class ListMenu : BaseMenu
 {
     private readonly ITodoListService _todoListService;
-    private readonly Guid _listId;
+    private readonly int _listId;
 
-    public ListMenu(ITodoListService todoListService, Guid listId)
+    public ListMenu(ITodoListService todoListService, int listId)
     {
         _todoListService = todoListService;
         _listId = listId;

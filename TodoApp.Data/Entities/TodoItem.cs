@@ -8,6 +8,6 @@ public class TodoItem : BaseEntity
     
     public DateTime? DueDate { get; set; }
 
-    public Guid TodoListId { get; set; }
+    public int TodoListId { get; set; }
     public TodoList TodoList { get; set; } = null!;
 }

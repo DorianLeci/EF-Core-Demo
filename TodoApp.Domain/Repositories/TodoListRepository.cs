@@ -11,7 +11,7 @@ internal sealed class TodoListRepository(TodoAppDbContext dbContext) : BaseRepos
 
     public IEnumerable<TodoList> GetActive() => DbContext.TodoLists.Where(l => !l.IsArchived).ToList();
 
-    public TodoList? GetByIdWithItems(Guid id) =>
+    public TodoList? GetByIdWithItems(int id) =>
         DbContext.TodoLists
             .Include(l => l.Items)
             .FirstOrDefault(l => l.Id == id);

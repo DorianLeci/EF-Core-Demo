@@ -15,10 +15,10 @@ public abstract class BaseMenu
         while (true)
         {
             Console.Clear();
-            Writer.Info($"=== {Title} ===");
+            Console.WriteLine($"=== {Title} ===");
 
             foreach (var (key, action) in options)
-                Writer.Info($"{key} - {action.Description}");
+                Console.WriteLine($"{key} - {action.Description}");
 
             var choice = Reader.ReadInput("Select an option: ");
 
@@ -28,6 +28,8 @@ public abstract class BaseMenu
                 Reader.PressAnyKey();
                 continue;
             }
+
+            Console.Clear();
 
             if (selectedAction.Execute())
                 return;

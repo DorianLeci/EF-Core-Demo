@@ -9,9 +9,9 @@ namespace TodoApp.Presentation.Actions.Items;
 public class AddItemAction : IMenuAction
 {
     private readonly ITodoListService _todoListService;
-    private readonly Guid _listId;
+    private readonly int _listId;
 
-    public AddItemAction(ITodoListService todoListService, Guid listId)
+    public AddItemAction(ITodoListService todoListService, int listId)
     {
         _todoListService = todoListService;
         _listId = listId;

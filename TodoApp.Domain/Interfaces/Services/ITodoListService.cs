@@ -7,10 +7,10 @@ public interface ITodoListService
 {
     ResponseResultType CreateList(string name);
     IEnumerable<TodoList> GetActiveLists();
-    TodoList? GetListWithItems(Guid listId);
-    ResponseResultType ArchiveList(Guid listId);
-    ResponseResultType DeleteList(Guid listId);
+    TodoList? GetListWithItems(int listId);
+    ResponseResultType ArchiveList(int listId);
+    ResponseResultType DeleteList(int listId);
 
-    ResponseResultType AddItem(Guid listId, string title, string? description, DateTime? dueDate);
-    ResponseResultType CompleteItem(Guid listId, Guid itemId);
+    ResponseResultType AddItem(int listId, string title, string? description, DateTime? dueDate);
+    ResponseResultType CompleteItem(int listId, int itemId);
 }

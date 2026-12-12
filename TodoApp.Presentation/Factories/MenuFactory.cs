@@ -15,6 +15,6 @@ public static class MenuFactory
     public static BaseMenu CreateMainMenu() =>
         new MainMenu(_todoListService);
 
-    public static BaseMenu CreateListMenu(Guid listId) =>
+    public static BaseMenu CreateListMenu(int listId) =>
         new ListMenu(_todoListService, listId);
 }

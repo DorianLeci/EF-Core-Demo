@@ -14,9 +14,9 @@ internal sealed class TodoListService(ITodoListRepository todoListRepository) : 
 
     public IEnumerable<TodoList> GetActiveLists() => todoListRepository.GetActive();
 
-    public TodoList? GetListWithItems(Guid listId)=> todoListRepository.GetByIdWithItems(listId);
+    public TodoList? GetListWithItems(int listId)=> todoListRepository.GetByIdWithItems(listId);
 
-    public ResponseResultType ArchiveList(Guid listId)
+    public ResponseResultType ArchiveList(int listId)
     {
         var todoList = todoListRepository.GetByIdWithItems(listId);
         if(todoList == null)
@@ -29,7 +29,7 @@ internal sealed class TodoListService(ITodoListRepository todoListRepository) : 
         return todoListRepository.SaveChanges();
     }
 
-    public ResponseResultType DeleteList(Guid listId)
+    public ResponseResultType DeleteList(int listId)
     {
         var todoList = todoListRepository.GetByIdWithItems(listId);
         if(todoList == null)
@@ -41,7 +41,7 @@ internal sealed class TodoListService(ITodoListRepository todoListRepository) : 
         return todoListRepository.Delete(todoList);
     }
 
-    public ResponseResultType AddItem(Guid listId, string title, string? description, DateTime? dueDate)
+    public ResponseResultType AddItem(int listId, string title, string? description, DateTime? dueDate)
     {
         var todoList = todoListRepository.GetByIdWithItems(listId);
         if(todoList == null)
@@ -60,7 +60,7 @@ internal sealed class TodoListService(ITodoListRepository todoListRepository) : 
         return todoListRepository.SaveChanges();
     }
 
-    public ResponseResultType CompleteItem(Guid listId, Guid itemId)
+    public ResponseResultType CompleteItem(int listId, int itemId)
     {
         var todoList = todoListRepository.GetByIdWithItems(listId);
 

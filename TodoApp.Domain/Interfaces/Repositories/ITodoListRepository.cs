@@ -6,5 +6,5 @@ internal interface ITodoListRepository : IBaseRepository<TodoList>
 {
     bool NameExists(string name);
     IEnumerable<TodoList> GetActive();
-    TodoList? GetByIdWithItems(Guid id);
+    TodoList? GetByIdWithItems(int id);
 }
