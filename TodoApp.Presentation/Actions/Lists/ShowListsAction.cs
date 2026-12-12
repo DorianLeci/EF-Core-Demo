@@ -49,7 +49,7 @@ public class ShowListsAction : IMenuAction
                     Writer.Info($"Description: {item.Description}");
 
                 if (item.DueDate is not null)
-                    Writer.Info($"Due: {item.DueDate.Value.ToLocalTime().ToString(Validator.DateFormat)}");
+                    Writer.Info($"Due: {item.DueDate.Value.ToLocalTime().ToString(DateHelper.DateFormat)}");
             }
         }
 

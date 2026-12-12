@@ -17,7 +17,7 @@ public static class ListSelector
 
         var number = Reader.ReadInt("List number: ");
 
-        if (number is null || !Validator.IsInRange(number.Value, 1, lists.Count))
+        if (number is null || number.Value < 1 || number.Value > lists.Count)
         {
             Writer.Error("Invalid list number");
             return null;

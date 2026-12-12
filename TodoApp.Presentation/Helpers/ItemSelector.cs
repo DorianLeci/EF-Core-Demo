@@ -17,7 +17,7 @@ public static class ItemSelector
 
         var number = Reader.ReadInt("Item number: ");
 
-        if (number is null || !Validator.IsInRange(number.Value, 1, items.Count))
+        if (number is null || number.Value < 1 || number.Value > items.Count)
         {
             Writer.Error("Invalid item number");
             return null;

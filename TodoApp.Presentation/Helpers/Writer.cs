@@ -1,3 +1,5 @@
+using TodoApp.Domain.Validation;
+
 namespace TodoApp.Presentation.Helpers;
 
 public static class Writer
@@ -21,5 +23,13 @@ public static class Writer
         Console.ForegroundColor = ConsoleColor.Red;
         Console.WriteLine(message);
         Console.ResetColor();
+    }
+
+    public static void Result(ResponseResult result)
+    {
+        if (result.IsSuccess)
+            Success(result.Message);
+        else
+            Error(result.Message);
     }
 }

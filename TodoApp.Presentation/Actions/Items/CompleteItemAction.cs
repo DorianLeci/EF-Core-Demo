@@ -1,4 +1,3 @@
-using TodoApp.Domain.Enums;
 using TodoApp.Domain.Interfaces.Services;
 using TodoApp.Presentation.Helpers;
 using TodoApp.Presentation.Interfaces;
@@ -31,21 +30,7 @@ public class CompleteItemAction : IMenuAction
 
         var responseResult = _todoListService.CompleteItem(_listId, chosenItem.Id);
 
-        switch (responseResult)
-        {
-            case ResponseResultType.Success:
-                Writer.Success("Item completed successfully");
-                break;
-            case ResponseResultType.ValidationError:
-                Writer.Error("Item is already completed");
-                break;
-            case ResponseResultType.NotFound:
-                Writer.Error("Item not found");
-                break;
-            default:
-                Writer.Error("Error occurred while completing item");
-                break;
-        }
+        Writer.Result(responseResult);
 
         Reader.PressAnyKey();
         return false;

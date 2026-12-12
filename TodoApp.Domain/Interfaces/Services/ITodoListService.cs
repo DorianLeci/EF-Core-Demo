@@ -1,16 +1,16 @@
 using TodoApp.Data.Entities;
-using TodoApp.Domain.Enums;
+using TodoApp.Domain.Validation;
 
 namespace TodoApp.Domain.Interfaces.Services;
 
 public interface ITodoListService
 {
-    ResponseResultType CreateList(string name);
+    ResponseResult CreateList(string name);
     IEnumerable<TodoList> GetActiveLists();
     TodoList? GetListWithItems(int listId);
-    ResponseResultType ArchiveList(int listId);
-    ResponseResultType DeleteList(int listId);
+    ResponseResult ArchiveList(int listId);
+    ResponseResult DeleteList(int listId);
 
-    ResponseResultType AddItem(int listId, string title, string? description, DateTime? dueDate);
-    ResponseResultType CompleteItem(int listId, int itemId);
+    ResponseResult AddItem(int listId, string title, string? description, DateTime? dueDate);
+    ResponseResult CompleteItem(int listId, int itemId);
 }

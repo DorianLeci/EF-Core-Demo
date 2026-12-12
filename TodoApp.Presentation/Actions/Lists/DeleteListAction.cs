@@ -1,4 +1,3 @@
-using TodoApp.Domain.Enums;
 using TodoApp.Domain.Interfaces.Services;
 using TodoApp.Presentation.Helpers;
 using TodoApp.Presentation.Interfaces;
@@ -36,21 +35,7 @@ public class DeleteListAction : IMenuAction
 
         var responseResult = _todoListService.DeleteList(chosenList.Id);
 
-        switch (responseResult)
-        {
-            case ResponseResultType.Success:
-                Writer.Success("List deleted successfully");
-                break;
-            case ResponseResultType.ValidationError:
-                Writer.Error("List cannot be deleted while it has incomplete items");
-                break;
-            case ResponseResultType.NotFound:
-                Writer.Error("List not found");
-                break;
-            default:
-                Writer.Error("Error occurred while deleting list");
-                break;
-        }
+        Writer.Result(responseResult);
 
         Reader.PressAnyKey();
         return false;
